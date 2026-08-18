@@ -1,0 +1,18 @@
+{
+  "name": "Searching The Fierrazo",
+  "short_name": "Fierrazo",
+  "description": "Un plataformas estilo Mario ambientado en los callejones de la ciudad",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b12",
+  "theme_color": "#0b0b12",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
