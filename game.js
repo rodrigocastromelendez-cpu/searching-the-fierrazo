@@ -30,6 +30,7 @@
   function buildLevel(opts) {
     const cols = opts.width;
     const solid = Array.from({ length: ROWS }, () => new Array(cols).fill(0));
+    const oneWay = Array.from({ length: ROWS }, () => new Array(cols).fill(0));
     const kind = Array.from({ length: ROWS }, () => new Array(cols).fill(null));
 
     // street (ground row)
@@ -47,7 +48,7 @@
 
     (opts.platforms || []).forEach(p => {
       for (let c = p.x; c < p.x + p.len; c++) {
-        solid[p.y][c] = 1; kind[p.y][c] = p.kind || "ledge";
+        oneWay[p.y][c] = 1; kind[p.y][c] = p.kind || "ledge";
       }
     });
 
@@ -55,15 +56,17 @@
     (opts.coins || []).forEach(pos => pickups.push({ type: "coin", col: pos.col, row: pos.row, taken: false }));
     (opts.fierrazo || []).forEach(pos => pickups.push({ type: "fierrazo", col: pos.col, row: pos.row, taken: false }));
 
+    const ENEMY_SIZE = { paloma: [22, 16], rata: [24, 18], manzana: [34, 36] };
+    const ENEMY_SPEED = { paloma: 70, rata: 55, manzana: 38 };
     const enemies = (opts.enemies || []).map(e => ({
       type: e.type,
       startX: e.x * TILE,
       startY: (e.yRow != null ? e.yRow : groundRow - 1) * TILE,
       x: e.x * TILE,
       y: (e.yRow != null ? e.yRow : groundRow - 1) * TILE,
-      w: e.type === "paloma" ? 22 : 24,
-      h: e.type === "paloma" ? 16 : 18,
-      vx: (e.type === "paloma" ? 70 : 55) * (Math.random() < 0.5 ? -1 : 1),
+      w: (ENEMY_SIZE[e.type] || ENEMY_SIZE.rata)[0],
+      h: (ENEMY_SIZE[e.type] || ENEMY_SIZE.rata)[1],
+      vx: (ENEMY_SPEED[e.type] || ENEMY_SPEED.rata) * (Math.random() < 0.5 ? -1 : 1),
       vy: 0,
       dir: 1,
       alive: true,
@@ -76,7 +79,7 @@
 
     return {
       name: opts.name,
-      cols, solid, kind,
+      cols, solid, oneWay, kind,
       widthPx: cols * TILE,
       start: { x: opts.startCol * TILE, y: (groundRow - 2) * TILE },
       pickups,
@@ -97,11 +100,11 @@
       dumpsters: [{ x: 10, w: 1 }, { x: 24, w: 2 }, { x: 45, w: 1 }, { x: 60, w: 1 }],
       platforms: [
         { x: 12, y: 6, len: 3 }, { x: 28, y: 5, len: 4 },
-        { x: 40, y: 6, len: 3 }, { x: 55, y: 5, len: 3 }
+        { x: 40, y: 6, len: 3 }, { x: 55, y: 6, len: 3 }
       ],
       coins: [
         ...coinLine(12, 5, 3), ...coinLine(28, 4, 4), ...coinLine(40, 5, 3),
-        ...coinLine(55, 4, 3), ...coinLine(4, 8, 4), ...coinLine(63, 8, 3)
+        ...coinLine(55, 5, 3), ...coinLine(4, 8, 4), ...coinLine(63, 8, 3)
       ],
       fierrazo: [{ col: 29, row: 4 }],
       enemies: [
@@ -147,22 +150,23 @@
       pits: [{ start: 14, len: 2 }, { start: 28, len: 3 }, { start: 46, len: 2 }, { start: 60, len: 3 }],
       dumpsters: [{ x: 9, w: 1 }, { x: 22, w: 2 }, { x: 38, w: 1 }, { x: 53, w: 2 }, { x: 68, w: 1 }],
       platforms: [
-        { x: 17, y: 6, len: 2, kind: "subway" }, { x: 31, y: 5, len: 3, kind: "subway" },
-        { x: 41, y: 6, len: 2, kind: "subway" }, { x: 49, y: 5, len: 2, kind: "subway" },
-        { x: 63, y: 6, len: 3, kind: "subway" }
+        { x: 18, y: 6, len: 2, kind: "subway" }, { x: 33, y: 6, len: 3, kind: "subway" },
+        { x: 41, y: 6, len: 2, kind: "subway" }, { x: 51, y: 6, len: 2, kind: "subway" },
+        { x: 65, y: 6, len: 3, kind: "subway" }
       ],
       coins: [
-        ...coinLine(17, 5, 2), ...coinLine(31, 4, 3), ...coinLine(41, 5, 2),
-        ...coinLine(49, 4, 2), ...coinLine(63, 5, 3), ...coinLine(4, 8, 4)
+        ...coinLine(18, 5, 2), ...coinLine(33, 5, 3), ...coinLine(41, 5, 2),
+        ...coinLine(51, 5, 2), ...coinLine(65, 5, 3), ...coinLine(4, 8, 4)
       ],
-      fierrazo: [{ col: 32, row: 4 }, { col: 64, row: 5 }],
+      fierrazo: [{ col: 34, row: 5 }, { col: 66, row: 5 }],
       enemies: [
         { type: "rata", x: 11, range: 3 },
         { type: "rata", x: 24, range: 2 },
         { type: "rata", x: 55, range: 4 },
         { type: "paloma", x: 18, yRow: 3, range: 6 },
         { type: "paloma", x: 42, yRow: 2, range: 8 },
-        { type: "paloma", x: 66, yRow: 3, range: 6 }
+        { type: "paloma", x: 66, yRow: 3, range: 6 },
+        { type: "manzana", x: 70, range: 1 }
       ],
       flagX: 72
     })
@@ -311,6 +315,10 @@
     if (row >= ROWS) return false;
     return level.solid[row][col] === 1;
   }
+  function isOneWay(level, col, row) {
+    if (col < 0 || col >= level.cols || row < 0 || row >= ROWS) return false;
+    return level.oneWay[row][col] === 1;
+  }
   function resolveHorizontal(level, ent) {
     const top = Math.floor(ent.y / TILE);
     const bottom = Math.floor((ent.y + ent.h - 1) / TILE);
@@ -325,17 +333,20 @@
       }
     }
   }
-  function resolveVertical(level, ent) {
+  function resolveVertical(level, ent, prevBottom) {
     const left = Math.floor(ent.x / TILE);
     const right = Math.floor((ent.x + ent.w - 1) / TILE);
     const top = Math.floor(ent.y / TILE);
     const bottom = Math.floor((ent.y + ent.h - 1) / TILE);
     for (let row = top; row <= bottom; row++) {
       for (let col = left; col <= right; col++) {
-        if (!isSolid(level, col, row)) continue;
         const tileTop = row * TILE, tileBottom = tileTop + TILE;
-        if (ent.vy > 0) { ent.y = tileTop - ent.h; ent.vy = 0; ent.onGround = true; }
-        else if (ent.vy < 0) { ent.y = tileBottom; ent.vy = 0; }
+        if (isSolid(level, col, row)) {
+          if (ent.vy > 0) { ent.y = tileTop - ent.h; ent.vy = 0; ent.onGround = true; }
+          else if (ent.vy < 0) { ent.y = tileBottom; ent.vy = 0; }
+        } else if (isOneWay(level, col, row)) {
+          if (ent.vy > 0 && prevBottom <= tileTop + 1) { ent.y = tileTop - ent.h; ent.vy = 0; ent.onGround = true; }
+        }
       }
     }
   }
@@ -343,7 +354,7 @@
     const left = Math.floor(ent.x / TILE);
     const right = Math.floor((ent.x + ent.w - 1) / TILE);
     const row = Math.floor((ent.y + ent.h + 1) / TILE);
-    for (let col = left; col <= right; col++) if (isSolid(level, col, row)) return true;
+    for (let col = left; col <= right; col++) if (isSolid(level, col, row) || isOneWay(level, col, row)) return true;
     return false;
   }
   function moveToward(cur, target, delta) {
@@ -469,6 +480,35 @@
     g.beginPath(); g.arc(w * 0.82, h * 0.3, w * 0.18, 0, Math.PI * 2); g.fill();
     g.fillStyle = "#ff9f1c";
     g.beginPath(); g.moveTo(w * 0.97, h * 0.28); g.lineTo(w * 1.1, h * 0.33); g.lineTo(w * 0.97, h * 0.38); g.closePath(); g.fill();
+    g.restore();
+  }
+  function drawManzana(g, x, y, w, h, dir, t) {
+    const bob = Math.abs(Math.sin(t * 6)) * 2;
+    g.save();
+    g.translate(x, y - bob);
+    // legs
+    g.fillStyle = "#141018";
+    g.fillRect(w * 0.2, h * 0.78, w * 0.22, h * 0.22);
+    g.fillRect(w * 0.58, h * 0.78, w * 0.22, h * 0.22);
+    // body
+    g.fillStyle = "#241f30";
+    g.fillRect(w * 0.1, h * 0.42, w * 0.8, h * 0.4);
+    // arms
+    g.fillStyle = "#3a2418";
+    g.fillRect(w * -0.02, h * 0.46, w * 0.14, h * 0.3);
+    g.fillRect(w * 0.88, h * 0.46, w * 0.14, h * 0.3);
+    // head (round, apple-shaped)
+    g.fillStyle = "#3a2418";
+    g.beginPath(); g.ellipse(w * 0.5, h * 0.28, w * 0.36, h * 0.28, 0, 0, Math.PI * 2); g.fill();
+    // stem + leaf
+    g.strokeStyle = "#4a2f1c"; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(w * 0.5, h * 0.02); g.lineTo(w * 0.5, -h * 0.06); g.stroke();
+    g.fillStyle = "#4ade80";
+    g.beginPath(); g.ellipse(w * 0.6, -h * 0.02, w * 0.1, h * 0.05, -0.5, 0, Math.PI * 2); g.fill();
+    // glowing eyes
+    g.fillStyle = "#ff9f1c";
+    g.beginPath(); g.arc(dir > 0 ? w * 0.42 : w * 0.58, h * 0.26, 2.6, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(dir > 0 ? w * 0.6 : w * 0.4, h * 0.26, 2.6, 0, Math.PI * 2); g.fill();
     g.restore();
   }
 
@@ -703,8 +743,9 @@
     p.x += p.vx * dt;
     resolveHorizontal(level, p);
     p.onGround = false;
+    const prevBottom = p.y + p.h;
     p.y += p.vy * dt;
-    resolveVertical(level, p);
+    resolveVertical(level, p, prevBottom);
     if (!p.onGround && p.vy >= 0 && probeGround(level, p)) { p.onGround = true; p.vy = 0; }
     if (p.onGround && !wasOnGround) spawnParticles(p.x + p.w / 2, p.y + p.h, "#9a94a8", 4, 80);
 
@@ -741,9 +782,9 @@
         const stomping = p.vy > 40 && (p.y + p.h - e.y) < e.h * 0.6;
         if (stomping) {
           e.alive = false; e.deathT = 0.4;
-          p.vy = JUMP_V * 0.6;
-          state.score += 50; sfx.stomp();
-          spawnParticles(e.x + e.w / 2, e.y + e.h / 2, "#6b5748", 8, 140);
+          p.vy = JUMP_V * (e.type === "manzana" ? 0.75 : 0.6);
+          state.score += e.type === "manzana" ? 100 : 50; sfx.stomp();
+          spawnParticles(e.x + e.w / 2, e.y + e.h / 2, "#3a2418", e.type === "manzana" ? 14 : 8, 140);
         } else if (p.invuln <= 0) {
           loseLife();
         }
@@ -762,7 +803,7 @@
     state.enemies.forEach(e => {
       e.t += dt;
       if (!e.alive) { if (e.deathT > 0) e.deathT -= dt; return; }
-      if (e.type === "rata") {
+      if (e.type === "rata" || e.type === "manzana") {
         e.vy += GRAVITY * dt; if (e.vy > MAX_FALL) e.vy = MAX_FALL;
         const dir = e.vx >= 0 ? 1 : -1;
         const aheadCol = Math.floor((e.x + (dir > 0 ? e.w + 2 : -2)) / TILE);
@@ -772,8 +813,9 @@
         e.x += e.vx * dt;
         resolveHorizontal(level, e);
         e.onGround = false;
+        const prevBottom = e.y + e.h;
         e.y += e.vy * dt;
-        resolveVertical(level, e);
+        resolveVertical(level, e, prevBottom);
       } else if (e.type === "paloma") {
         const prog = (Math.sin(e.t * 1.4) + 1) / 2;
         e.x = e.baseX + prog * e.range;
@@ -808,11 +850,19 @@
     state.enemies.forEach(e => {
       const x = e.x - state.camX;
       if (x < -TILE * 2 || x > VIEW_W + TILE * 2) return;
+      const dir = e.vx >= 0 ? 1 : -1;
       if (!e.alive) {
-        if (e.deathT > 0) { ctx.globalAlpha = Math.max(0, e.deathT / 0.4); drawRata(ctx, x, e.y + (0.4 - e.deathT) * 20, e.w, e.h, 1, 0); ctx.globalAlpha = 1; }
+        if (e.deathT > 0) {
+          ctx.globalAlpha = Math.max(0, e.deathT / 0.4);
+          if (e.type === "paloma") drawPaloma(ctx, x, e.y + (0.4 - e.deathT) * 20, e.w, e.h, 0);
+          else if (e.type === "manzana") drawManzana(ctx, x, e.y + (0.4 - e.deathT) * 20, e.w, e.h, dir, 0);
+          else drawRata(ctx, x, e.y + (0.4 - e.deathT) * 20, e.w, e.h, dir, 0);
+          ctx.globalAlpha = 1;
+        }
         return;
       }
-      if (e.type === "rata") drawRata(ctx, x, e.y, e.w, e.h, e.vx >= 0 ? 1 : -1, e.t);
+      if (e.type === "rata") drawRata(ctx, x, e.y, e.w, e.h, dir, e.t);
+      else if (e.type === "manzana") drawManzana(ctx, x, e.y, e.w, e.h, dir, e.t);
       else drawPaloma(ctx, x, e.y, e.w, e.h, e.t);
     });
 
