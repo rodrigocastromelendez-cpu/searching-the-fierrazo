@@ -369,7 +369,7 @@
   }
 
   /* ===================== ARRANQUE ===================== */
-  window.addEventListener("DOMContentLoaded", () => {
+  function boot() {
     const canvas = $("#board");
     const input = new AF.Input();
     const chip = new AF.Chip();
@@ -515,5 +515,9 @@
     window.addEventListener("resize", fit);
     fit();
     refreshSelection();
-  });
+  }
+
+  // sirve tanto si el script corre antes de armar el DOM como si ya está listo
+  if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
