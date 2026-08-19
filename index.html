@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Searching The Fierrazo</title>
+<title>Atao Final 1 — Matahero</title>
 
-<!-- iOS PWA -->
+<meta name="description" content="Beat 'em up prototipo de la banda de crossover thrash Matahero. Elegí entre Yuri, David, Jona y Kano y ábranse paso a combos hasta el escenario.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Fierrazo">
-<meta name="theme-color" content="#0b0b12">
+<meta name="apple-mobile-web-app-title" content="Atao Final 1">
+<meta name="theme-color" content="#0a0a12">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -17,112 +17,157 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div id="grain"></div>
+<div id="scanlines"></div>
 <div id="vignette"></div>
 
-<!-- ===== MENU SCREEN ===== -->
-<section id="screen-menu" class="screen">
-  <div class="menu-inner">
-    <p class="credit">creado por <span class="credit-name">El Drago</span></p>
-    <h1 class="game-title">SEARCHING<span class="title-sub">THE FIERRAZO</span></h1>
-    <p class="tagline">corré los callejones antes de que se acabe el fierrazo</p>
-
-    <div class="hero-wrap"><canvas id="hero-canvas" width="96" height="96"></canvas></div>
-
-    <button id="btn-play" class="btn-primary">▶ JUGAR</button>
-
-    <div class="controls-hint">
-      <div><span class="key">◀ ▶</span> moverte</div>
-      <div><span class="key">▲ / ESPACIO</span> saltar</div>
-      <div><span class="key">🔩</span> bolsita de fierrazo = ojos negros + turbo</div>
+<!-- ======================= TÍTULO ======================= -->
+<section id="screen-title" class="screen">
+  <div class="pane">
+    <p class="kicker">MATAHERO — CROSSOVER THRASH / SANTIAGO DE CHILE</p>
+    <h1 class="logo">ATAO<span>FINAL</span><em>1</em></h1>
+    <p class="tagline">Les cortaron la luz a la tocata. Hay que llegar al escenario a combos.</p>
+    <button id="btn-start" class="btn">▶ EMPEZAR EL ATAO</button>
+    <div class="title-row">
+      <button id="btn-howto" class="btn ghost">CÓMO SE JUEGA</button>
+      <button id="btn-sound" class="btn ghost">🔊 SONIDO: ON</button>
     </div>
+    <p class="best">Mejor puntaje: <span id="best-label">0</span></p>
+    <p class="foot">Prototipo jugable · v0.1 · hecho para la banda, no oficial</p>
+  </div>
+</section>
 
-    <div class="menu-footer">
-      <div class="best-score">Mejor puntaje: <span id="best-score-label">0</span></div>
-      <button id="btn-install-help" class="btn-ghost">📲 Instalar en iPhone</button>
-      <button id="btn-sound" class="btn-ghost">🔊 Sonido: ON</button>
+<!-- ======================= SELECCIÓN ======================= -->
+<section id="screen-select" class="screen hidden">
+  <div class="pane wide">
+    <h2 class="head">ELEGÍ TU MATAHERO</h2>
+    <div id="char-cards" class="cards"></div>
+    <div class="char-info">
+      <div class="char-info-top">
+        <div>
+          <div id="char-full" class="char-full">—</div>
+          <div id="char-tagline" class="char-tag">—</div>
+        </div>
+        <div class="special-box">
+          <span class="special-label">ESPECIAL</span>
+          <span id="char-special" class="special-name">—</span>
+        </div>
+      </div>
+      <p id="char-desc" class="char-desc">—</p>
+      <div class="stats">
+        <div class="stat"><span>FUERZA</span><i><b id="stat-power"></b></i></div>
+        <div class="stat"><span>VELOCIDAD</span><i><b id="stat-speed"></b></i></div>
+        <div class="stat"><span>AGUANTE</span><i><b id="stat-hp"></b></i></div>
+        <div class="stat"><span>ALCANCE</span><i><b id="stat-reach"></b></i></div>
+      </div>
+    </div>
+    <div class="title-row">
+      <button id="btn-go" class="btn">DALE ▶</button>
+      <button id="btn-back" class="btn ghost">VOLVER</button>
     </div>
   </div>
 </section>
 
-<!-- ===== GAME SCREEN ===== -->
+<!-- ======================= JUEGO ======================= -->
 <section id="screen-game" class="screen hidden">
-  <header id="hud">
-    <div class="hud-item">❤️ <span id="hud-lives">3</span></div>
-    <div class="hud-item">🪙 <span id="hud-coins">0</span></div>
-    <div id="hud-level" class="hud-level">Callejón Trasero</div>
-    <button id="btn-pause" class="hud-pause" aria-label="pausa">❚❚</button>
-  </header>
-
   <div id="board-wrap">
-    <canvas id="board" width="480" height="320"></canvas>
-    <div id="fierrazo-banner" class="hidden">🔩 MODO FIERRAZO 🔩</div>
+    <canvas id="board" width="480" height="270"></canvas>
+    <button id="btn-pause" class="pause-btn" aria-label="pausa">❚❚</button>
   </div>
 
-  <div id="touch-controls">
-    <div class="move-row">
-      <button class="tbtn" id="t-left" data-dir="left">◀</button>
-      <button class="tbtn" id="t-right" data-dir="right">▶</button>
+  <div id="pad">
+    <div class="dpad">
+      <button class="tbtn up" data-act="up" aria-label="arriba">▲</button>
+      <button class="tbtn left" data-act="left" aria-label="izquierda">◀</button>
+      <button class="tbtn right" data-act="right" aria-label="derecha">▶</button>
+      <button class="tbtn down" data-act="down" aria-label="abajo">▼</button>
     </div>
-    <button class="tbtn jump-btn" id="t-jump">SALTO</button>
+    <div class="abtns">
+      <button class="tbtn act atk" data-act="attack">GOLPE</button>
+      <button class="tbtn act jmp" data-act="jump">SALTO</button>
+      <button class="tbtn act spc" data-act="special">FURIA</button>
+    </div>
   </div>
 </section>
 
-<!-- ===== PAUSE OVERLAY ===== -->
+<!-- ======================= CÓMO SE JUEGA ======================= -->
+<section id="screen-howto" class="screen overlay hidden">
+  <div class="card">
+    <h2>CÓMO SE JUEGA</h2>
+    <ul class="keys">
+      <li><b>◀ ▶ ▲ ▼</b> / <b>WASD</b> — moverse por el callejón (arriba y abajo = profundidad)</li>
+      <li><b>J</b> / <b>Z</b> / <b>ESPACIO</b> — golpe. Encadenalos para el remate que bota</li>
+      <li><b>K</b> / <b>X</b> — saltar. En el aire, golpe = patada voladora</li>
+      <li><b>L</b> / <b>C</b> — <b>FURIA</b>: el especial del personaje (gasta la barra azul)</li>
+      <li><b>P</b> / <b>ESC</b> — pausa</li>
+      <li>🌭 completo = vida · 🍺 chela = furia</li>
+    </ul>
+    <p class="mini">En el celular usá los botones de abajo. La pantalla se traba hasta limpiar la oleada.</p>
+    <button id="btn-howto-close" class="btn">ENTENDIDO</button>
+  </div>
+</section>
+
+<!-- ======================= PAUSA ======================= -->
 <section id="screen-pause" class="screen overlay hidden">
-  <div class="overlay-card">
+  <div class="card">
     <h2>EN PAUSA</h2>
-    <button id="btn-resume" class="btn-primary">Continuar</button>
-    <button id="btn-quit-pause" class="btn-ghost">Salir al menú</button>
+    <button id="btn-resume" class="btn">SEGUIR</button>
+    <button id="btn-quit" class="btn ghost">SALIR AL MENÚ</button>
   </div>
 </section>
 
-<!-- ===== LEVEL CLEAR OVERLAY ===== -->
-<section id="screen-levelclear" class="screen overlay hidden">
-  <div class="overlay-card">
-    <h2 class="clear-title">¡CALLEJÓN LIMPIO!</h2>
-    <p id="levelclear-line" class="overlay-line"></p>
+<!-- ======================= TRAMO LIMPIO ======================= -->
+<section id="screen-clear" class="screen overlay hidden">
+  <div class="card">
+    <h2 class="ok">¡TRAMO LIMPIO!</h2>
+    <p id="clear-song" class="mini">—</p>
     <div class="score-row">
-      <div>Monedas<br><span id="levelclear-coins">0</span></div>
-      <div>Vidas<br><span id="levelclear-lives">3</span></div>
+      <div>Puntaje<br><span id="clear-score">0</span></div>
+      <div>Sigue<br><span id="clear-next">—</span></div>
     </div>
-    <button id="btn-next-level" class="btn-primary">Siguiente ➜</button>
+    <button id="btn-next-stage" class="btn">SEGUIR ▶</button>
   </div>
 </section>
 
-<!-- ===== WIN OVERLAY ===== -->
+<!-- ======================= GAME OVER ======================= -->
+<section id="screen-gameover" class="screen overlay hidden">
+  <div class="card">
+    <h2 class="bad">LOS SACARON DEL TOCATA</h2>
+    <p class="mini">Caíste en <span id="over-stage">—</span>. Se acabaron las vueltas.</p>
+    <div class="score-row">
+      <div>Puntaje<br><span id="over-score">0</span></div>
+      <div>Récord<br><span id="over-best">0</span></div>
+    </div>
+    <button id="btn-retry" class="btn">REVANCHA</button>
+    <button id="btn-over-menu" class="btn ghost">MENÚ</button>
+  </div>
+</section>
+
+<!-- ======================= FINAL ======================= -->
 <section id="screen-win" class="screen overlay hidden">
-  <div class="overlay-card">
-    <h2 class="clear-title">¡ENCONTRASTE EL FIERRAZO!</h2>
-    <p class="overlay-line">La ciudad vuelve a no dormir, por culpa del fierrazo.</p>
+  <div class="card">
+    <h2 class="ok">¡TOCAN IGUAL!</h2>
+    <p class="mini">
+      <span id="win-char">—</span> enchufa, cuenta cuatro y el galpón revienta.
+      Matahero toca el atao final y nadie los para.
+    </p>
     <div class="score-row">
       <div>Puntaje<br><span id="win-score">0</span></div>
       <div>Récord<br><span id="win-best">0</span></div>
     </div>
-    <button id="btn-win-menu" class="btn-primary">Menú principal</button>
+    <button id="btn-win-menu" class="btn">MENÚ</button>
   </div>
 </section>
 
-<!-- ===== GAME OVER SCREEN ===== -->
-<section id="screen-gameover" class="screen overlay hidden">
-  <div class="overlay-card gameover-card">
-    <h2 class="you-died">TE QUEDASTE SIN FIERRAZO</h2>
-    <p id="gameover-line" class="overlay-line"></p>
-    <div class="score-row">
-      <div>Puntaje<br><span id="final-score">0</span></div>
-      <div>Récord<br><span id="final-best">0</span></div>
-    </div>
-    <button id="btn-retry" class="btn-primary">🔩 Revancha</button>
-    <button id="btn-menu" class="btn-ghost">Menú principal</button>
-  </div>
-</section>
-
-<script src="game.js"></script>
+<script src="src/core.js"></script>
+<script src="src/roster.js"></script>
+<script src="src/enemies.js"></script>
+<script src="src/stages.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
 </body>
 </html>

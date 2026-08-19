@@ -1,30 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#0b0b12"/>
-  <rect x="0" y="380" width="512" height="132" fill="#221f2c"/>
-  <rect x="0" y="380" width="512" height="8" fill="#3a3548"/>
-  <!-- beanie -->
-  <path d="M156 210c0-64 46-108 100-108s100 44 100 108v14H156z" fill="#1c1a24"/>
-  <rect x="150" y="214" width="212" height="26" rx="10" fill="#2a2734"/>
-  <rect x="228" y="150" width="56" height="20" rx="4" fill="#7f5af0"/>
-  <!-- face -->
-  <path d="M168 236c0-14 4-26 4-26h168s4 12 4 26c0 58-40 104-88 104s-88-46-88-104z" fill="#c98f6b"/>
-  <!-- ponytail -->
-  <path d="M330 210c20 6 34 26 30 56-3 26-4 60 10 78-30 4-46-20-50-46-4-24-2-64 10-88z" fill="#4a2f22"/>
-  <!-- eyes -->
-  <circle cx="222" cy="262" r="9" fill="#fff"/>
-  <circle cx="222" cy="262" r="4.5" fill="#1c1a24"/>
-  <circle cx="286" cy="262" r="9" fill="#fff"/>
-  <circle cx="286" cy="262" r="4.5" fill="#1c1a24"/>
-  <!-- piercings -->
-  <circle cx="196" cy="248" r="4" fill="#e6e6e6"/>
-  <circle cx="254" cy="300" r="4" fill="#e6e6e6"/>
-  <circle cx="238" cy="330" r="3.5" fill="#e6e6e6"/>
-  <!-- beard -->
-  <path d="M196 300c8 30 30 50 58 50s50-20 58-50c-10 20-34 34-58 34s-48-14-58-34z" fill="#4a2f22" opacity="0.85"/>
-  <!-- fierrazo sparkle accent -->
-  <g fill="#f4f4f8">
-    <circle cx="392" cy="120" r="7"/>
-    <circle cx="410" cy="146" r="4"/>
-    <circle cx="378" cy="150" r="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="28" fill="#0a0a12"/>
+  <rect x="12" y="12" width="168" height="168" rx="20" fill="none" stroke="#c1272d" stroke-width="6"/>
+  <g fill="#e8e4dc" font-family="Impact, sans-serif" text-anchor="middle">
+    <text x="96" y="82" font-size="46">ATAO</text>
+    <text x="96" y="126" font-size="46" fill="#c1272d">FINAL</text>
+    <text x="96" y="164" font-size="30" fill="#f0c04a" letter-spacing="6">1</text>
   </g>
 </svg>

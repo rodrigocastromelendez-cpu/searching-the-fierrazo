@@ -77,16 +77,21 @@ npx http-server -p 8080 .
 # después: http://127.0.0.1:8080
 ```
 
-### Publicarlo en GitHub Pages
+### Publicado
 
-1. Settings → Pages → Source: **GitHub Actions**.
-2. Descomentá el bloque `push:` en `.github/workflows/pages.yml`.
-3. Push a la rama por defecto: el workflow sube todo el directorio tal cual.
+Cada push a `master` dispara `.github/workflows/pages.yml`, que sube el
+directorio tal cual a GitHub Pages:
+
+**https://rodrigocastromelendez-cpu.github.io/searching-the-fierrazo/**
+
+`dist/atao-final-1.html` es el juego entero en un solo archivo, para subirlo a
+lugares donde no entra más que uno. Se regenera con `node build-single.mjs`.
 
 ## Estructura
 
 ```
 index.html          pantallas (título, selección, juego, overlays)
+build-single.mjs    empaqueta todo en dist/atao-final-1.html
 styles.css          interfaz y botones táctiles
 src/core.js         utilidades, input (teclado + touch), audio chiptune, pincel de píxeles
 src/roster.js       los 4 Matahero: stats, combos, especiales y su dibujo
@@ -99,6 +104,12 @@ src/main.js         estados de juego, oleadas, HUD y pegamento con el DOM
 El plano de juego usa `x` (avance), `z` (profundidad, 0 al fondo y 1 adelante) e
 `y` (altura). `AF.floorY(z)` convierte profundidad en `y` de pantalla y
 `AF.depthScale(z)` achica lo que está al fondo.
+
+## Historia del repo
+
+Este repo alojaba antes *Searching The Fierrazo*, un clon de Mario. Atao Final 1
+lo reemplazó en la raíz; el juego viejo sigue en la historia de git, en el commit
+`aef95b6` y anteriores.
 
 ## Qué falta (prototipo v0.1)
 

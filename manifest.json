@@ -1,18 +1,13 @@
 {
-  "name": "Searching The Fierrazo",
-  "short_name": "Fierrazo",
-  "description": "Un plataformas estilo Mario ambientado en los callejones de la ciudad",
+  "name": "Atao Final 1 — Matahero",
+  "short_name": "Atao Final 1",
+  "description": "Beat 'em up prototipo de la banda de crossover thrash Matahero.",
   "start_url": "./index.html",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0b0b12",
-  "theme_color": "#0b0b12",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0a0a12",
+  "theme_color": "#0a0a12",
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }

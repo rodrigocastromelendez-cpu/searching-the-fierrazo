@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
-  <rect width="192" height="192" rx="28" fill="#0a0a12"/>
-  <rect x="12" y="12" width="168" height="168" rx="20" fill="none" stroke="#c1272d" stroke-width="6"/>
-  <g fill="#e8e4dc" font-family="Impact, sans-serif" text-anchor="middle">
-    <text x="96" y="82" font-size="46">ATAO</text>
-    <text x="96" y="126" font-size="46" fill="#c1272d">FINAL</text>
-    <text x="96" y="164" font-size="30" fill="#f0c04a" letter-spacing="6">1</text>
-  </g>
-</svg>
