@@ -1,0 +1,13 @@
+{
+  "name": "Atao Final 1 — Matahero",
+  "short_name": "Atao Final 1",
+  "description": "Beat 'em up prototipo de la banda de crossover thrash Matahero.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0a0a12",
+  "theme_color": "#0a0a12",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
